@@ -1,0 +1,52 @@
+{
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/api/empresa",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/empresa",
+      "UpstreamHttpMethod": ["GET", "POST"],
+      "ServiceName": "api-empresa",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/empresa/{id}",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/empresa/{id}",
+      "UpstreamHttpMethod": ["GET", "PUT", "DELETE"],
+      "ServiceName": "api-empresa",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/cliente",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/cliente",
+      "UpstreamHttpMethod": ["GET", "POST"],
+      "ServiceName": "api-cliente",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/cliente/{id}",
+      "DownstreamScheme": "http",
+      "UpstreamPathTemplate": "/api/cliente/{id}",
+      "UpstreamHttpMethod": ["GET", "PUT", "DELETE"],
+      "ServiceName": "api-cliente",
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      }
+    }
+  ],
+  "GlobalConfiguration": {
+    "ServiceDiscoveryProvider": {
+      "Scheme": "http",
+      "Host": "consul",
+      "Port": 8500,
+      "Type": "Consul"
+    }
+  }
+}
